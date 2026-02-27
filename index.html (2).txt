@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mathopoly</title>
+<style>
+body {
+font-family: Arial;
+text-align: center;
+background-color: #f4f4f4;
+}
+
+.board {
+display: grid;
+grid-template-columns: repeat(6, 100px);
+gap: 5px;
+justify-content: center;
+margin-top: 20px;
+}
+
+.square {
+background: white;
+border: 2px solid black;
+padding: 10px;
+cursor: pointer;
+}
+
+.yellow { background: #ffe066; }
+.blue { background: #74c0fc; }
+.green { background: #8ce99a; }
+.red { background: #ff8787; }
+
+#questionBox {
+margin-top: 20px;
+font-size: 20px;
+}
+
+button {
+padding: 10px 20px;
+margin: 5px;
+font-size: 16px;
+}
+
+#score {
+font-size: 22px;
+margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎲 Mathopoly</h1>
+<p>Click a square to answer a question!</p>
+
+<div class="board">
+<div class="square yellow" onclick="askQuestion('palindrome')">Palindrome 1</div>
+<div class="square yellow" onclick="askQuestion('palindrome')">Palindrome 2</div>
+<div class="square yellow" onclick="askQuestion('palindrome')">Palindrome 3</div>
+
+<div class="square blue" onclick="askQuestion('prime')">Prime 1</div>
+<div class="square blue" onclick="askQuestion('prime')">Prime 2</div>
+<div class="square blue" onclick="askQuestion('prime')">Prime 3</div>
+
+<div class="square green" onclick="askQuestion('factor')">Factor 1</div>
+<div class="square green" onclick="askQuestion('factor')">Factor 2</div>
+<div class="square green" onclick="askQuestion('factor')">Factor 3</div>
+
+<div class="square red" onclick="askQuestion('multiple')">Multiple 1</div>
+<div class="square red" onclick="askQuestion('multiple')">Multiple 2</div>
+<div class="square red" onclick="askQuestion('multiple')">Multiple 3</div>
+</div>
+
+<div id="questionBox"></div>
+<div id="answers"></div>
+<div id="score">Score: 0</div>
+
+<script>
+let score = 0;
+
+function askQuestion(type) {
+let question = "";
+let correct = "";
+let options = [];
+
+if (type === "palindrome") {
+question = "Which is a palindrome?";
+options = ["123", "454", "678"];
+correct = "454";
+}
+
+if (type === "prime") {
+question = "Which is a prime number?";
+options = ["9", "11", "15"];
+correct = "11";
+}
+
+if (type === "factor") {
+question = "Which is a factor of 24?";
+options = ["5", "6", "7"];
+correct = "6";
+}
+
+if (type === "multiple") {
+question = "Which is a multiple of 8?";
+options = ["12", "16", "18"];
+correct = "16";
+}
+
+document.getElementById("questionBox").innerHTML = question;
+document.getElementById("answers").innerHTML = "";
+
+options.forEach(option => {
+let btn = document.createElement("button");
+btn.innerHTML = option;
+btn.onclick = function() {
+if (option === correct) {
+alert("Correct! 🎉 +10 points");
+score += 10;
+} else {
+alert("Wrong! ❌");
+}
+document.getElementById("score").innerHTML = "Score: " + score;
+};
+document.getElementById("answers").appendChild(btn);
+});
+}
+</script>
+
+</body>
+</html>
